@@ -65,3 +65,20 @@ export const createPost = async (req, res) => {
         });
     }
 };
+
+// Editing Existing post
+export const updatePost = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const updatedPost = await Post.findByIdAndUpdate(id, req.body, {
+            returnDocument: "after", // Returns the modified document instead of the original
+            runValidators: true // Ensures the new data follows your Schema rules
+        });
+        
+        if (!updatedPost) return res.status(404).json({ message: "Post not found" });
+        
+        res.status(200).json({ status: 'success', data: updatedPost, message: `Post ID ${id} Edited Succesfully` });
+    } catch (err) {
+        res.status(400).json({ status: 'fail', message: err.message });
+    }
+};
