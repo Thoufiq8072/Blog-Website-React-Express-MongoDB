@@ -87,7 +87,7 @@ function PostPage({ posts = [] }) {
           <div className="mt-5 pt-4 border-top">
             <button
               className="btn btn-outline-secondary"
-              onClick={() => navigate(-1)}
+              onClick={() => navigate("/")}
             >
               ← Back to Blogs
             </button>

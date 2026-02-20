@@ -19,11 +19,18 @@ function Post({ title, content, id, createdAt, onDeleteSuccess }) {
         <div className="d-flex justify-content-between align-items-start">
           <h2 className="card-title h4">{title}</h2>
           <div className="d-flex gap-2">
-            {/*<button className="btn btn-outline-primary btn-sm" onClick={handleEdit}>
+            <Link to={`/edit/${id}`} className="btn btn-outline-primary btn-sm me-2">
               <img src="/src/assets/pen-fill.svg" height="18px" alt="edit" />
-            </button>*/}
-            <button className="btn btn-outline-danger btn-sm" onClick={() => deletePost(id)}>
-              <img src="/src/assets/trash-fill.svg" height="18px" alt="delete"/>
+            </Link>
+            <button
+              className="btn btn-outline-danger btn-sm"
+              onClick={() => deletePost(id)}
+            >
+              <img
+                src="/src/assets/trash-fill.svg"
+                height="18px"
+                alt="delete"
+              />
             </button>
           </div>
         </div>

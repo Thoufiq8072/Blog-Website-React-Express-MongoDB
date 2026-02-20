@@ -6,7 +6,8 @@ import HomePage from "./Pages/HomePage";
 import AboutPage from "./Pages/AboutPage";
 import ContactPage from "./Pages/ContactPage";
 import CreatePage from "./Pages/CreatePage";
-import PostPage from "./Pages/PostPage"
+import PostPage from "./Pages/PostPage";
+import EditPage from "./Pages/EditPage";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 
@@ -46,6 +47,7 @@ function App() {
         <Route path="contact" element={<ContactPage />} />  
         <Route path="create" element={<CreatePage onPostCreated={triggerRefresh}/>} />
         <Route path="posts/:id" element={<PostPage posts={posts} />} />
+        <Route path="edit/:id" element={<EditPage onUpdateSuccess={triggerRefresh}/>} />
       </Routes>
       <Footer />
     </div>
