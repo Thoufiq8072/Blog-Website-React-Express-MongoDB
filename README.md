@@ -1,45 +1,77 @@
 # React Blog Website
 
-A full-stack blog application built with React + Vite on the frontend and Express + MongoDB on the backend.
+A full-stack blog platform built with **React (Vite)**, **Express**, and **MongoDB**.
+
+The project supports full CRUD operations for blog posts, including the new **Edit Post** workflow.
 
 ## Table of Contents
 
 - [Project Overview](#project-overview)
 - [Tech Stack](#tech-stack)
 - [Features](#features)
+- [Frontend Routes](#frontend-routes)
+- [API Endpoints](#api-endpoints)
 - [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
 - [Environment Variables](#environment-variables)
 - [Installation](#installation)
-- [Run the App Locally](#run-the-app-locally)
-- [Available Scripts](#available-scripts)
-- [API Endpoints](#api-endpoints)
+- [Run Locally](#run-locally)
+- [Scripts](#scripts)
 - [Troubleshooting](#troubleshooting)
 
 ## Project Overview
 
-This project includes:
+This project is a full-stack blogging application where users can create, read, edit, and delete posts.
 
-- A React frontend (Vite) for listing, creating, viewing, and deleting blog posts.
-- An Express backend API connected to MongoDB.
-- EmailJS integration for the contact form.
-- Bootstrap-based responsive UI and light/dark theme toggle.
+It includes:
+- A React frontend with client-side routing
+- An Express REST API backend
+- MongoDB persistence with Mongoose
+- EmailJS-powered contact form
+- Bootstrap styling and a persistent light/dark theme toggle
 
 ## Tech Stack
 
-- Frontend: React 19, Vite 7, React Router, Axios, Bootstrap 5
-- Backend: Node.js, Express 5, Mongoose
-- Database: MongoDB
-- Other: EmailJS
+| Layer | Technologies | Purpose |
+| --- | --- | --- |
+| Frontend | React 19, Vite, React Router, Axios, Bootstrap 5 | UI rendering, routing, API requests, responsive styling |
+| Backend | Node.js, Express 5 | REST API and server-side logic |
+| Database | MongoDB, Mongoose | Data storage and schema-based modeling |
+| Utilities | dotenv, cors | Environment configuration and cross-origin support |
+| External Service | EmailJS | Contact form email delivery |
 
 ## Features
 
-- Paginated post listing (`/`)
-- Create new post (`/create`)
-- Read single post (`/posts/:id`)
-- Delete post from post cards
-- Contact form with EmailJS (`/contact`)
-- Theme toggle with `localStorage` persistence
+- Paginated post listing on the home page
+- Create new blog posts
+- View full post details
+- Edit existing posts
+- Delete posts directly from post cards
+- Contact form integration with EmailJS
+- About page
+- Light/Dark theme toggle with `localStorage`
+
+## Frontend Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Home page with paginated posts |
+| `/create` | Create a new post |
+| `/posts/:id` | View a single post |
+| `/edit/:id` | Edit an existing post |
+| `/about` | About page |
+| `/contact` | Contact form |
+
+## API Endpoints
+
+Base URL: `http://localhost:5000/api`
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/posts?page=1&limit=10` | Get paginated posts |
+| `GET` | `/posts/:id` | Get a single post by ID |
+| `POST` | `/posts` | Create a new post |
+| `PUT` | `/posts/:id` | Update an existing post |
+| `DELETE` | `/posts/:id` | Delete a post |
 
 ## Project Structure
 
@@ -49,6 +81,7 @@ React-Blog-Website/
 │  ├─ controllers/
 │  ├─ models/
 │  ├─ routes/
+│  ├─ .env.example
 │  ├─ package.json
 │  └─ server.js
 ├─ src/
@@ -61,16 +94,9 @@ React-Blog-Website/
 └─ vite.config.js
 ```
 
-## Prerequisites
-
-- Node.js (LTS recommended)
-- npm
-- MongoDB instance (local or cloud)
-- EmailJS account (for contact form)
-
 ## Environment Variables
 
-Create environment files for both frontend and backend:
+Create environment files for frontend and backend:
 
 ```powershell
 # from project root (PowerShell)
@@ -84,20 +110,22 @@ cp .env.example .env
 cp backend/.env.example backend/.env
 ```
 
-Use these keys:
+### Frontend (`.env`)
 
-- `PORT` - Backend server port (default: `5000`)
-- `MONGODB_URI` - MongoDB connection URI
-- `DB_NAME` - MongoDB database name
-- `COLLECTION_NAME` - MongoDB collection name
-- `VITE_EMAILJS_SERVICE_ID` - EmailJS service ID
-- `VITE_EMAILJS_TEMPLATE_ID` - EmailJS template ID
-- `VITE_EMAILJS_PUBLIC_KEY` - EmailJS public key
+| Variable | Description |
+| --- | --- |
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS service ID |
+| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template ID |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |
 
-Important:
-- Vite only exposes variables prefixed with `VITE_` to frontend code.
-- Backend reads variables from `backend/.env` when started using `cd backend ` then `node server.js`.
-- The frontend is configured to call `/api/*`, and Vite proxies it to `http://localhost:5000`.
+### Backend (`backend/.env`)
+
+| Variable | Description |
+| --- | --- |
+| `PORT` | Backend server port (default: `5000`) |
+| `MONGODB_URI` | MongoDB connection string |
+| `DB_NAME` | MongoDB database name |
+| `COLLECTION_NAME` | MongoDB collection name |
 
 ## Installation
 
@@ -107,61 +135,47 @@ Install dependencies for both frontend and backend:
 # from project root
 npm install
 
-# install backend dependencies
 cd backend
 npm install
 cd ..
 ```
 
-## Run the App Locally
+## Run Locally
 
 Run backend and frontend in separate terminals.
 
-1. Start backend server (Express API)
+1. Start backend server:
 
 ```bash
 cd backend
 npm start
 ```
 
-Backend runs on: `http://localhost:5000`
+Backend: `http://localhost:5000`
 
-2. Start frontend dev server (Vite)
+2. Start frontend dev server:
 
 ```bash
-# from project root
 npm run dev
 ```
 
-Frontend runs on: `http://localhost:5173` (default Vite port)
+Frontend: `http://localhost:5173`
 
-## Available Scripts
+## Scripts
 
-Root (`package.json`):
+### Root (`package.json`)
 
 - `npm run dev` - Start Vite dev server
 - `npm run build` - Build frontend for production
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
 
-Backend (`backend/package.json`):
+### Backend (`backend/package.json`)
 
 - `npm start` - Start Express server
 
-## API Endpoints
-
-Base URL: `http://localhost:5000/api`
-
-- `GET /posts?page=1&limit=10` - Get paginated posts
-- `GET /posts/:id` - Get one post by ID
-- `POST /posts` - Create a post  
-  Required body fields:
-  - `title` (string)
-  - `content` (string, min length 10)
-- `DELETE /posts/:id` - Delete a post by ID
-
 ## Troubleshooting
 
-- If frontend requests fail with `404` on `/api/*`, confirm backend is running on port `5000`.
-- If MongoDB connection fails, verify `MONGODB_URI` and `DB_NAME`.
-- If contact form fails, verify all `VITE_EMAILJS_*` values and your EmailJS template configuration.
+- If frontend requests to `/api/*` fail, confirm backend is running on `http://localhost:5000`.
+- If MongoDB connection fails, verify `MONGODB_URI` and `DB_NAME` values.
+- If contact form submission fails, verify all `VITE_EMAILJS_*` variables and your EmailJS template setup.
